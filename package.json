@@ -1,0 +1,13 @@
+{
+  "name": "footydex",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A searchable, installable catalogue of professional football players.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
