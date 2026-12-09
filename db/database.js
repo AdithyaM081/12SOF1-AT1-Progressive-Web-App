@@ -9,5 +9,6 @@ const database = new Database(path.join(dataDirectory, 'footydex.sqlite'));
 database.pragma('foreign_keys = ON');
 database.pragma('journal_mode = WAL');
 database.exec(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
+database.exec(fs.readFileSync(path.join(__dirname, 'seed.sql'), 'utf8'));
 
 module.exports = database;
