@@ -148,6 +148,25 @@ const playerFields = `
     ss.red_cards
 `;
 
+router.get('/filters', (request, response) => {
+    const leagues = database.prepare(
+        'SELECT name FROM leagues ORDER BY name COLLATE NOCASE'
+    ).all().map((row) => row.name);
+    const clubs = database.prepare(
+        'SELECT name FROM clubs ORDER BY name COLLATE NOCASE'
+    ).all().map((row) => row.name);
+    const nations = database.prepare(
+        'SELECT name FROM nations ORDER BY name COLLATE NOCASE'
+    ).all().map((row) => row.name);
+
+    return response.json({
+        positions: Array.from(positions),
+        leagues,
+        clubs,
+        nations
+    });
+});
+
 router.get('/players', (request, response) => {
     const filters = playerFilters(request.query);
     const limit = getLimit(request.query.limit, 24, 100);
