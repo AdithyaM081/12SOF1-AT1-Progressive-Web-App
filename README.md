@@ -1,29 +1,64 @@
-# 12SOF1-AT1-Progressive-Web-App
-A template repository for the design and development of progressive web apps
+# FootyDex
 
-## This package contains a production-ready, clean scaffolding workspace that you can directly as a template repository.
+FootyDex is a progressive web app for browsing professional football players, viewing profiles, and comparing season statistics.
 
-## 📂 Clean PWA Folder Structure Blueprint
+## Run locally
 
-Your file directory will look like this inside Visual Studio Code:
-```text
+Requirements: Node.js 18 or newer.
 
+```sh
+npm install
+npm start
 ```
 
-# 🚀 Instructions
+Open [http://localhost:3000](http://localhost:3000). Express serves the website and API. On first startup, FootyDex creates `data/footydex.sqlite`, applies the schema, and loads the sample data.
 
-## Student Onboarding: Visit the repository URL and click the green "Use this template" button. 
+## Features
 
-This creates a clean, independent copy of the folder layout inside their personal account without accidentally overwriting their classmates' files.
+- Search players by name, including UTF-8 names with accents.
+- Filter by position, nation, club, and league; sort and paginate results.
+- View player profiles and season statistics.
+- Compare goals, assists, appearances, minutes, and market values on leaderboards.
+- Install the PWA and revisit cached pages and successful API responses offline.
 
-## 💡 Added Classroom Features Built into This Template
+The service worker caches the app shell and successful GET responses. New searches or API queries that have not been cached still need a network connection. PWA installation is available on `localhost` during development and requires HTTPS when hosted.
 
-• Automated Offline Failover: The sw.js is fully programmed out of the box to serve the offline.html view if network calls fail. 
+## API
 
-You do not need to modify the service worker logic itself; you only need to focus on updating index.html and js/main.js.
+- `GET /api/players` — list players; supports `search`, `position`, `nation`, `club`, `league`, `sort`, `order`, `limit`, `offset`, and `season`.
+- `GET /api/players/:id` — player details and selected-season statistics.
+- `GET /api/filters` — available positions, nations, clubs, and leagues.
+- `GET /api/leaderboards?metric=goals` — top players for a supported metric.
+- `GET /api/health` — server health check.
 
-• Live Connection Monitor: A tracking element <p id="network-status"> is included at the top of the interface. 
+For example: `/api/players?position=MID&nation=Spain&sort=assists&order=desc`.
 
-It utilizes standard DOM events to display 🟢 Online or 🔴 Offline Mode Active dynamically as students toggle their dev tools connection state, providing immediate feedback for their NESA testing documentation.
+## Database design
 
+The SQLite schema is in `db/schema.sql`; the sample data is in `db/seed.sql`.
 
+The five tables are `leagues`, `clubs`, `nations`, `players`, and `season_stats`. Foreign keys connect clubs to leagues, players to clubs and nations, and season statistics to players. `CHECK` constraints enforce text lengths and valid ranges because SQLite does not enforce declared `VARCHAR` lengths. The schema also adds indexes for common filters.
+
+Date of birth is stored instead of age, and the API calculates age when it queries a player. This avoids storing a value that becomes stale every birthday.
+
+The seed contains 60 players across five leagues and 15 clubs. Its season statistics and market values are sample data for demonstrating the app, not an authoritative or live data feed.
+
+## Project layout
+
+```text
+db/
+  database.js
+  schema.sql
+  seed.sql
+routes/
+  players.js
+public/
+  index.html
+  player.html
+  leaderboard.html
+  css/style.css
+  js/
+  manifest.json
+  sw.js
+server.js
+```
