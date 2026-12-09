@@ -4,13 +4,91 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#102a24">
-    <title>FootyDex</title>
+    <meta name="description" content="Search and explore professional football players.">
+    <title>FootyDex | Player catalogue</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <main>
-        <h1>FootyDex</h1>
-        <p>Your professional football player catalogue.</p>
-        <p id="app-status">The app shell is ready.</p>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="FootyDex home">FOOTY<span>DEX</span></a>
+        <p class="tagline">The player index for the beautiful game.</p>
+        <p id="network-status" class="network-status" role="status">Checking connection...</p>
+    </header>
+
+    <main class="page-content">
+        <section class="intro">
+            <p class="eyebrow">THE GLOBAL GAME, AT A GLANCE</p>
+            <h1>Player catalogue</h1>
+            <p>Find a player, explore their season, and compare the numbers.</p>
+        </section>
+
+        <section class="filter-panel" aria-label="Search and filter players">
+            <label class="search-field" for="search">
+                <span>Search players</span>
+                <input id="search" type="search" placeholder="Name, e.g. Ødegaard" autocomplete="off">
+            </label>
+            <label for="position-filter">
+                <span>Position</span>
+                <select id="position-filter">
+                    <option value="">All positions</option>
+                </select>
+            </label>
+            <label for="nation-filter">
+                <span>Nation</span>
+                <select id="nation-filter">
+                    <option value="">All nations</option>
+                </select>
+            </label>
+            <label for="club-filter">
+                <span>Club</span>
+                <select id="club-filter">
+                    <option value="">All clubs</option>
+                </select>
+            </label>
+            <label for="league-filter">
+                <span>League</span>
+                <select id="league-filter">
+                    <option value="">All leagues</option>
+                </select>
+            </label>
+            <label for="sort">
+                <span>Sort by</span>
+                <select id="sort">
+                    <option value="name">Name</option>
+                    <option value="age">Age</option>
+                    <option value="goals">Goals</option>
+                    <option value="assists">Assists</option>
+                    <option value="appearances">Appearances</option>
+                    <option value="market_value_eur">Market value</option>
+                </select>
+            </label>
+            <label for="order">
+                <span>Order</span>
+                <select id="order">
+                    <option value="asc">Ascending</option>
+                    <option value="desc">Descending</option>
+                </select>
+            </label>
+        </section>
+
+        <section class="catalogue" aria-labelledby="results-title">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow">THE LINE-UP</p>
+                    <h2 id="results-title">Players</h2>
+                </div>
+                <p id="result-count" class="result-count" aria-live="polite"></p>
+            </div>
+            <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
+            <div id="player-grid" class="player-grid"></div>
+            <nav class="pagination" aria-label="Player results pages">
+                <button id="previous-page" type="button" disabled>Previous</button>
+                <span id="page-status"></span>
+                <button id="next-page" type="button" disabled>Next</button>
+            </nav>
+        </section>
     </main>
+
+    <script src="/js/app.js" defer></script>
 </body>
 </html>
