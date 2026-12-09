@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a24">
+    <meta name="description" content="Compare player statistics on the FootyDex leaderboards.">
+    <title>Leaderboards | FootyDex</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="FootyDex home">FOOTY<span>DEX</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Players</a>
+            <a href="/leaderboard.html" aria-current="page">Leaderboards</a>
+        </nav>
+        <p class="tagline">The player index for the beautiful game.</p>
+        <p id="network-status" class="network-status" role="status">Checking connection...</p>
+    </header>
+    <main class="page-content">
+        <div class="leaderboard-toolbar">
+            <div>
+                <p class="eyebrow">SEASON STANDOUTS</p>
+                <h1>Leaderboards</h1>
+            </div>
+            <label for="metric">
+                <span>Rank players by</span>
+                <select id="metric">
+                    <option value="goals">Goals</option>
+                    <option value="assists">Assists</option>
+                    <option value="appearances">Appearances</option>
+                    <option value="minutes">Minutes played</option>
+                    <option value="market_value_eur">Market value</option>
+                </select>
+            </label>
+        </div>
+        <p id="leaderboard-status" class="app-status" role="status" aria-live="polite">Loading leaderboard...</p>
+        <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Player</th>
+                        <th scope="col">Club</th>
+                        <th scope="col">Nation</th>
+                        <th id="value-heading" scope="col">Goals</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-rows"></tbody>
+            </table>
+        </div>
+    </main>
+    <script src="/js/leaderboard.js" defer></script>
+</body>
+</html>
