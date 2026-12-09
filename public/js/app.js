@@ -63,8 +63,9 @@ function createStat(label, value) {
 }
 
 function createPlayerCard(player) {
-    const card = document.createElement('article');
+    const card = document.createElement('a');
     card.className = 'player-card';
+    card.href = `/player.html?id=${encodeURIComponent(player.player_id)}`;
 
     const header = document.createElement('div');
     header.className = 'player-card-header';
