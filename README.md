@@ -41,7 +41,7 @@ The five tables are `leagues`, `clubs`, `nations`, `players`, and `season_stats`
 
 Date of birth is stored instead of age, and the API calculates age when it queries a player. This avoids storing a value that becomes stale every birthday.
 
-The seed contains 60 players across five leagues and 15 clubs. Its season statistics and market values are sample data for demonstrating the app, not an authoritative or live data feed.
+The seed contains 100 players: 25 each across the Premier League, La Liga, Bundesliga, and Ligue 1. Its season statistics and market values are sample data for demonstrating the app, not an authoritative or live data feed.
 
 ## Project layout
 
