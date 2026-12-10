@@ -185,8 +185,15 @@ INSERT OR IGNORE INTO players (
 
 UPDATE players
 SET image_path = CASE player_id
+    WHEN 1 THEN '/icons/images/david raya.webp'
+    WHEN 2 THEN '/icons/images/saliba.webp'
+    WHEN 3 THEN '/icons/images/martin odegaard.webp'
+    WHEN 4 THEN '/icons/images/bukayo saka.webp'
+    WHEN 6 THEN '/icons/images/antonio rudiger.webp'
+    WHEN 7 THEN '/icons/images/valverde.webp'
     WHEN 8 THEN '/icons/images/mbappe.webp'
     WHEN 9 THEN '/icons/images/neuer.webp'
+    WHEN 10 THEN '/icons/images/upamecano.webp'
     WHEN 11 THEN '/icons/images/musiala.webp'
     WHEN 12 THEN '/icons/images/harry kane.webp'
     WHEN 5 THEN '/icons/images/thibaut cortouis.jpg'
@@ -195,33 +202,49 @@ SET image_path = CASE player_id
     WHEN 19 THEN '/icons/images/vitinha.webp'
     WHEN 20 THEN '/icons/images/ousmane dembele.webp'
     WHEN 21 THEN '/icons/images/becker.jpg'
+    WHEN 22 THEN '/icons/images/virgin van djik.webp'
     WHEN 23 THEN '/icons/images/alexis mac allister.webp'
+    WHEN 24 THEN '/icons/images/mohamed salah.webp'
     WHEN 25 THEN '/icons/images/ederson moraes.webp'
     WHEN 26 THEN '/icons/images/ruben dias.webp'
     WHEN 27 THEN '/icons/images/rodri.webp'
     WHEN 28 THEN '/icons/images/haaland.webp'
     WHEN 30 THEN '/icons/images/araujo.jpg'
     WHEN 31 THEN '/icons/images/pedri.webp'
+    WHEN 29 THEN '/icons/images/marc andre ter stegen.webp'
+    WHEN 32 THEN '/icons/images/lamine yamal.webp'
     WHEN 33 THEN '/icons/images/jan oblak.webp'
     WHEN 34 THEN '/icons/images/jose gimenez.webp'
+    WHEN 35 THEN '/icons/images/koke.jpg'
     WHEN 36 THEN '/icons/images/greizmann.jpg'
     WHEN 37 THEN '/icons/images/gregor kobel.webp'
+    WHEN 38 THEN '/icons/images/nico schlotterbeck.webp'
     WHEN 39 THEN '/icons/images/julian brandt.jpg'
     WHEN 40 THEN '/icons/images/guirassy.webp'
     WHEN 41 THEN '/icons/images/lukas hradecky.webp'
+    WHEN 42 THEN '/icons/images/jonathan tah.webp'
+    WHEN 43 THEN '/icons/images/wirtz.webp'
+    WHEN 44 THEN '/icons/images/patrick schick.webp'
+    WHEN 53 THEN '/icons/images/geronimo rulli.webp'
     WHEN 54 THEN '/icons/images/balerdi.jpg'
     WHEN 56 THEN '/icons/images/mason greenwood.webp'
     WHEN 55 THEN '/icons/images/pierre emile hojburj.webp'
     WHEN 57 THEN '/icons/images/phillipp kohnn.jpg'
     WHEN 58 THEN '/icons/images/kehrer.webp'
+    WHEN 59 THEN '/icons/images/denis zakaria.webp'
     WHEN 60 THEN '/icons/images/takumi minamino.webp'
     WHEN 61 THEN '/icons/images/gabriel maghaeles.webp'
+    WHEN 62 THEN '/icons/images/declan rice.webp'
     WHEN 63 THEN '/icons/images/martinelli.webp'
+    WHEN 64 THEN '/icons/images/leonard trossard.jpg'
+    WHEN 65 THEN '/icons/images/jurrien timber.webp'
     WHEN 69 THEN '/icons/images/conor bradley.jpg'
     WHEN 67 THEN '/icons/images/cody gakpo.webp'
     WHEN 68 THEN '/icons/images/gravenberch.webp'
+    WHEN 66 THEN '/icons/images/szoboslai.webp'
     WHEN 75 THEN '/icons/images/bellingham.jpg'
     WHEN 70 THEN '/icons/images/phil foden.webp'
+    WHEN 71 THEN '/icons/images/bernardo silva.webp'
     WHEN 72 THEN '/icons/images/gvardiol.webp'
     WHEN 73 THEN '/icons/images/savinho moreira.webp'
     WHEN 74 THEN '/icons/images/vini jr.webp'
@@ -232,6 +255,7 @@ SET image_path = CASE player_id
     WHEN 80 THEN '/icons/images/gavi.webp'
     WHEN 81 THEN '/icons/images/fermin lopez.webp'
     WHEN 82 THEN '/icons/images/lewandowski.webp'
+    WHEN 83 THEN '/icons/images/julian alvarez.webp'
     WHEN 84 THEN '/icons/images/marcos llorente.jpg'
     WHEN 86 THEN '/icons/images/gallagher.webp'
     WHEN 87 THEN '/icons/images/olise.webp'
@@ -239,31 +263,36 @@ SET image_path = CASE player_id
     WHEN 89 THEN '/icons/images/aleksander pavlovic.jpg'
     WHEN 90 THEN '/icons/images/alphonso davies.webp'
     WHEN 91 THEN '/icons/images/luis diaz.webp'
+    WHEN 92 THEN '/icons/images/julian ryerson.webp'
     WHEN 94 THEN '/icons/images/felix nmecha.webp'
     WHEN 85 THEN '/icons/images/alex baena.jpg'
     WHEN 93 THEN '/icons/images/karim adeyemi.jpg'
     WHEN 95 THEN '/icons/images/beier.jpg'
     WHEN 96 THEN '/icons/images/alejandro grimaldo.jpg'
+    WHEN 97 THEN '/icons/images/granit xhaka.webp'
     WHEN 98 THEN '/icons/images/exequiel palacios.webp'
     WHEN 99 THEN '/icons/images/piero hincapie.webp'
     WHEN 103 THEN '/icons/images/barcola.jpg'
     WHEN 104 THEN '/icons/images/doue.webp'
     WHEN 105 THEN '/icons/images/amine gouiri.webp'
+    WHEN 106 THEN '/icons/images/valentin rongier.webp'
     WHEN 107 THEN '/icons/images/amine harit.webp'
     WHEN 101 THEN '/icons/images/hakimi.webp'
     WHEN 108 THEN '/icons/images/quentin merlin.webp'
     WHEN 100 THEN '/icons/images/nuno mendes.webp'
+    WHEN 102 THEN '/icons/images/warren zaire emery.webp'
     WHEN 109 THEN '/icons/images/aleksander golovin.jpg'
     WHEN 110 THEN '/icons/images/lamine camara.webp'
     WHEN 111 THEN '/icons/images/maghnes ackilouche.jpg'
     WHEN 112 THEN '/icons/images/folarin balogun.jpg'
 END
 WHERE player_id IN (
-    5, 8, 9, 11, 12, 17, 18, 19, 20, 21, 23, 25, 26, 27, 28, 30, 31, 33,
-    34, 36, 37, 39, 40, 41, 54, 55, 56, 57, 58, 60, 61, 63, 67, 68, 69, 70,
-    72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89,
-    90, 91, 93, 94, 95, 96, 98, 99, 100, 101, 103, 104, 105, 107, 108,
-    109, 110, 111, 112
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 17, 18, 19, 20, 21, 22, 23,
+    24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+    41, 42, 43, 44, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65,
+    66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82,
+    83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99,
+    100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112
 );
 
 INSERT OR IGNORE INTO season_stats (
