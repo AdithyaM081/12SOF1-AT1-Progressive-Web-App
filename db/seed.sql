@@ -185,20 +185,48 @@ INSERT OR IGNORE INTO players (
 
 UPDATE players
 SET image_path = CASE player_id
+    WHEN 5 THEN '/icons/images/thibaut cortouis.jpg'
+    WHEN 17 THEN '/icons/images/donnarumma.webp'
+    WHEN 18 THEN '/icons/images/marquinhos.jpg'
+    WHEN 19 THEN '/icons/images/vitinha.webp'
+    WHEN 20 THEN '/icons/images/ousmane dembele.webp'
     WHEN 21 THEN '/icons/images/becker.jpg'
+    WHEN 26 THEN '/icons/images/ruben dias.webp'
     WHEN 30 THEN '/icons/images/araujo.jpg'
+    WHEN 31 THEN '/icons/images/pedri.webp'
+    WHEN 34 THEN '/icons/images/jose gimenez.webp'
     WHEN 39 THEN '/icons/images/julian brandt.jpg'
     WHEN 54 THEN '/icons/images/balerdi.jpg'
+    WHEN 56 THEN '/icons/images/mason greenwood.webp'
     WHEN 69 THEN '/icons/images/conor bradley.jpg'
+    WHEN 67 THEN '/icons/images/cody gakpo.webp'
+    WHEN 68 THEN '/icons/images/gravenberch.webp'
     WHEN 75 THEN '/icons/images/bellingham.jpg'
+    WHEN 70 THEN '/icons/images/phil foden.webp'
+    WHEN 77 THEN '/icons/images/camavinga.jpg'
+    WHEN 78 THEN '/icons/images/carvajal.webp'
+    WHEN 79 THEN '/icons/images/raphinha dias belloli.webp'
+    WHEN 80 THEN '/icons/images/gavi.webp'
+    WHEN 86 THEN '/icons/images/gallagher.webp'
+    WHEN 88 THEN '/icons/images/leon goretzka.webp'
+    WHEN 90 THEN '/icons/images/alphonso davies.webp'
+    WHEN 91 THEN '/icons/images/luis diaz.webp'
     WHEN 85 THEN '/icons/images/alex baena.jpg'
     WHEN 93 THEN '/icons/images/karim adeyemi.jpg'
     WHEN 95 THEN '/icons/images/beier.jpg'
     WHEN 103 THEN '/icons/images/barcola.jpg'
+    WHEN 104 THEN '/icons/images/doue.webp'
+    WHEN 105 THEN '/icons/images/amine gouiri.webp'
+    WHEN 109 THEN '/icons/images/aleksander golovin.jpg'
+    WHEN 110 THEN '/icons/images/lamine camara.webp'
     WHEN 111 THEN '/icons/images/maghnes ackilouche.jpg'
     WHEN 112 THEN '/icons/images/folarin balogun.jpg'
 END
-WHERE player_id IN (21, 30, 39, 54, 69, 75, 85, 93, 95, 103, 111, 112);
+WHERE player_id IN (
+    5, 17, 18, 19, 20, 21, 26, 30, 31, 34, 39, 54, 56, 67, 68, 69,
+    70, 75, 77, 78, 79, 80, 85, 86, 88, 90, 91, 93, 95, 103, 104, 105,
+    109, 110, 111, 112
+);
 
 INSERT OR IGNORE INTO season_stats (
     stat_id, player_id, season, appearances, minutes, goals, assists, yellow_cards, red_cards
