@@ -18,6 +18,17 @@
         </nav>
         <p class="tagline">The player index for the beautiful game.</p>
         <p id="network-status" class="network-status" role="status">Checking connection...</p>
+        <div class="site-tools">
+            <label class="site-season">
+                <span>Season</span>
+                <select id="season-select" aria-label="Select season">
+                    <option>Loading…</option>
+                </select>
+            </label>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+                Dark mode
+            </button>
+        </div>
     </header>
 
     <main class="page-content">
@@ -94,6 +105,7 @@
         </section>
     </main>
 
+    <script src="/js/site.js" defer></script>
     <script src="/js/app.js" defer></script>
     <script src="/js/pwa.js" defer></script>
 </body>

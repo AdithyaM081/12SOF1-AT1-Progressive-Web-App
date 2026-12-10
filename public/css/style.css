@@ -6,8 +6,33 @@
     --green-bright: #b7ef72;
     --paper: #f4f5ef;
     --card: #ffffff;
+    --control: #ffffff;
     --line: #dce2d9;
+    --soft-line: #edf0eb;
+    --label: #4a5b50;
+    --eyebrow: #55705f;
+    --position: #54705d;
+    --avatar: #e7f2dc;
+    --error: #8b3d2c;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e8eee9;
+    --muted: #a7b5ab;
+    --green: #0c251d;
+    --green-bright: #c3f28a;
+    --paper: #111915;
+    --card: #1b2620;
+    --control: #202d26;
+    --line: #34443a;
+    --soft-line: #2b3930;
+    --label: #c0ccc3;
+    --eyebrow: #9eb99f;
+    --position: #acd0a5;
+    --avatar: #304337;
+    --error: #ffb1a3;
 }
 
 * {
@@ -65,6 +90,46 @@ select {
     color: var(--green-bright);
 }
 
+.site-tools {
+    display: flex;
+    align-items: end;
+    gap: 0.6rem;
+}
+
+.site-season {
+    display: grid;
+    gap: 0.2rem;
+    color: #d0ddd5;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.site-season select {
+    min-height: 36px;
+    padding: 0.35rem 1.7rem 0.35rem 0.55rem;
+    border: 1px solid #547366;
+    border-radius: 7px;
+    background: #1b4739;
+    color: #fff;
+    font: inherit;
+}
+
+.theme-toggle {
+    min-height: 36px;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #547366;
+    border-radius: 7px;
+    background: #1b4739;
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    border-color: var(--green-bright);
+}
+
 .tagline {
     margin: 0;
     color: #d0ddd5;
@@ -93,7 +158,7 @@ select {
 
 .eyebrow {
     margin: 0 0 0.5rem;
-    color: #55705f;
+    color: var(--eyebrow);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.13em;
@@ -124,7 +189,7 @@ select {
 .filter-panel label {
     display: grid;
     gap: 0.45rem;
-    color: #4a5b50;
+    color: var(--label);
     font-size: 0.78rem;
     font-weight: 700;
 }
@@ -140,7 +205,7 @@ select {
     padding: 0.65rem 0.75rem;
     border: 1px solid var(--line);
     border-radius: 8px;
-    background: #fff;
+    background: var(--control);
     color: var(--ink);
 }
 
@@ -172,7 +237,7 @@ button:focus-visible {
 
 .app-status {
     min-height: 1.5rem;
-    color: #8b3d2c;
+    color: var(--error);
 }
 
 .player-grid {
@@ -215,7 +280,7 @@ button:focus-visible {
     height: 54px;
     place-items: center;
     border-radius: 50%;
-    background: #e7f2dc;
+    background: var(--avatar);
     color: var(--green);
     font-size: 0.92rem;
     font-weight: 900;
@@ -244,7 +309,7 @@ button:focus-visible {
 }
 
 .player-position {
-    color: #54705d;
+    color: var(--position);
     font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -261,7 +326,7 @@ button:focus-visible {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
     padding-top: 0.85rem;
-    border-top: 1px solid #edf0eb;
+    border-top: 1px solid var(--soft-line);
 }
 
 .player-stats div {
@@ -295,7 +360,7 @@ button:focus-visible {
     padding: 0.5rem 0.9rem;
     border: 1px solid var(--line);
     border-radius: 8px;
-    background: #fff;
+    background: var(--control);
     color: var(--ink);
     cursor: pointer;
 }
@@ -308,7 +373,7 @@ button:focus-visible {
 .back-link {
     display: inline-block;
     margin-bottom: 1.5rem;
-    color: var(--green);
+    color: var(--eyebrow);
     font-weight: 750;
     text-decoration: none;
 }
@@ -337,7 +402,7 @@ button:focus-visible {
     height: 88px;
     place-items: center;
     border-radius: 50%;
-    background: #e7f2dc;
+    background: var(--avatar);
     color: var(--green);
     font-size: 1.5rem;
     font-weight: 900;
@@ -413,7 +478,7 @@ button:focus-visible {
     padding: 0.55rem 0.7rem;
     border: 1px solid var(--line);
     border-radius: 8px;
-    background: #fff;
+    background: var(--control);
     color: var(--ink);
     font: inherit;
 }
@@ -434,7 +499,7 @@ button:focus-visible {
 .leaderboard-table th,
 .leaderboard-table td {
     padding: 0.9rem 1rem;
-    border-bottom: 1px solid #edf0eb;
+    border-bottom: 1px solid var(--soft-line);
     white-space: nowrap;
 }
 
@@ -450,7 +515,7 @@ button:focus-visible {
 }
 
 .leaderboard-table a {
-    color: var(--green);
+    color: var(--eyebrow);
     font-weight: 800;
     text-decoration: none;
 }
@@ -464,6 +529,14 @@ button:focus-visible {
 }
 
 @media (max-width: 820px) {
+    .site-header {
+        gap: 1rem;
+    }
+
+    .tagline {
+        display: none;
+    }
+
     .filter-panel {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -490,11 +563,22 @@ button:focus-visible {
 
     .tagline {
         order: 4;
+        display: block;
         flex-basis: 100%;
     }
 
     .network-status {
         margin-left: 0;
+        order: 2;
+    }
+
+    .site-tools {
+        order: 3;
+        margin-left: auto;
+    }
+
+    .site-header {
+        gap: 0.6rem 1rem;
     }
 
     .page-content {

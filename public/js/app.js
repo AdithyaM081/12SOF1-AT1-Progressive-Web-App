@@ -65,7 +65,10 @@ function createStat(label, value) {
 function createPlayerCard(player) {
     const card = document.createElement('a');
     card.className = 'player-card';
-    card.href = `/player.html?id=${encodeURIComponent(player.player_id)}`;
+    const profileUrl = new URL('/player.html', window.location.origin);
+    profileUrl.searchParams.set('id', player.player_id);
+    profileUrl.searchParams.set('season', document.querySelector('#season-select').value);
+    card.href = `${profileUrl.pathname}${profileUrl.search}`;
 
     const header = document.createElement('div');
     header.className = 'player-card-header';
@@ -137,7 +140,8 @@ async function loadPlayers() {
         limit: String(limit),
         offset: String(offset),
         sort: controls.sort.value,
-        order: controls.order.value
+        order: controls.order.value,
+        season: document.querySelector('#season-select').value
     });
     for (const [key, control] of Object.entries(controls)) {
         if (key !== 'sort' && key !== 'order' && control.value.trim()) {
@@ -190,6 +194,7 @@ for (const control of Object.values(controls)) {
     control.addEventListener('change', refreshFromFirstPage);
 }
 
+window.addEventListener('footydex:seasonchange', refreshFromFirstPage);
 controls.search.addEventListener('input', () => {
     window.clearTimeout(searchTimer);
     searchTimer = window.setTimeout(refreshFromFirstPage, 250);
@@ -211,7 +216,7 @@ window.addEventListener('online', updateNetworkStatus);
 window.addEventListener('offline', updateNetworkStatus);
 updateNetworkStatus();
 
-loadFilters()
+Promise.all([loadFilters(), window.footyDexSeasonReady])
     .then(loadPlayers)
     .catch((error) => {
         statusMessage.textContent = error.message;

@@ -25,7 +25,10 @@ function getSeason(requestedSeason) {
         if (typeof requestedSeason !== 'string' || !/^\d{4}\/\d{2}$/.test(requestedSeason)) {
             return null;
         }
-        return requestedSeason;
+        const available = database.prepare(
+            'SELECT 1 FROM season_stats WHERE season = ? LIMIT 1'
+        ).get(requestedSeason);
+        return available ? requestedSeason : null;
     }
 
     const row = database.prepare(
@@ -165,6 +168,14 @@ router.get('/filters', (request, response) => {
         clubs,
         nations
     });
+});
+
+router.get('/seasons', (request, response) => {
+    const seasons = database.prepare(
+        'SELECT DISTINCT season FROM season_stats ORDER BY season DESC'
+    ).all().map((row) => row.season);
+
+    return response.json({ data: seasons });
 });
 
 router.get('/players', (request, response) => {

@@ -1,25 +1,3 @@
-DELETE FROM season_stats
-WHERE player_id IN (
-    SELECT p.player_id
-    FROM players p
-    JOIN clubs c ON c.club_id = p.club_id
-    JOIN leagues l ON l.league_id = c.league_id
-    WHERE l.name = 'Serie A'
-);
-
-DELETE FROM players
-WHERE club_id IN (
-    SELECT c.club_id
-    FROM clubs c
-    JOIN leagues l ON l.league_id = c.league_id
-    WHERE l.name = 'Serie A'
-);
-
-DELETE FROM clubs
-WHERE league_id IN (SELECT league_id FROM leagues WHERE name = 'Serie A');
-
-DELETE FROM leagues WHERE name = 'Serie A';
-
 INSERT OR IGNORE INTO leagues (league_id, name, country, tier) VALUES
     (1, 'Premier League', 'England', 1),
     (2, 'La Liga', 'Spain', 1),
@@ -398,3 +376,28 @@ INSERT OR IGNORE INTO season_stats (
     (110, 110, '2025/26', 18, 1300, 3, 4, 4, 0),
     (111, 111, '2025/26', 17, 1200, 5, 5, 2, 0),
     (112, 112, '2025/26', 16, 1100, 6, 2, 1, 0);
+
+INSERT OR IGNORE INTO season_stats (
+    stat_id, player_id, season, appearances, minutes, goals, assists, yellow_cards, red_cards
+)
+SELECT
+    1000 + p.player_id,
+    p.player_id,
+    '2024/25',
+    12 + (p.player_id * 7 % 23),
+    (12 + (p.player_id * 7 % 23)) * (62 + (p.player_id % 29)),
+    CASE p.position
+        WHEN 'GK' THEN 0
+        WHEN 'DEF' THEN p.player_id % 5
+        WHEN 'MID' THEN p.player_id % 11
+        ELSE p.player_id % 19
+    END,
+    CASE p.position
+        WHEN 'GK' THEN 0
+        WHEN 'DEF' THEN p.player_id % 4
+        WHEN 'MID' THEN p.player_id % 8
+        ELSE p.player_id % 7
+    END,
+    p.player_id % 6,
+    CASE WHEN p.player_id % 31 = 0 THEN 1 ELSE 0 END
+FROM players p;

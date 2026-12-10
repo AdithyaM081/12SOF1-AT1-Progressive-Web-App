@@ -18,12 +18,24 @@
         </nav>
         <p class="tagline">The player index for the beautiful game.</p>
         <p id="network-status" class="network-status" role="status">Checking connection...</p>
+        <div class="site-tools">
+            <label class="site-season">
+                <span>Season</span>
+                <select id="season-select" aria-label="Select season">
+                    <option>Loading…</option>
+                </select>
+            </label>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+                Dark mode
+            </button>
+        </div>
     </header>
     <main class="page-content">
         <a class="back-link" href="/">← Back to player catalogue</a>
         <p id="profile-status" class="app-status" role="status" aria-live="polite">Loading player...</p>
         <section id="profile" class="profile-card" hidden aria-live="polite"></section>
     </main>
+    <script src="/js/site.js" defer></script>
     <script src="/js/player.js" defer></script>
     <script src="/js/pwa.js" defer></script>
 </body>

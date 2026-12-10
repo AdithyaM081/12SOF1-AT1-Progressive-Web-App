@@ -40,7 +40,10 @@ function createPlayerRow(player, rank, metric) {
 
     const nameCell = document.createElement('td');
     const link = document.createElement('a');
-    link.href = `/player.html?id=${encodeURIComponent(player.player_id)}`;
+    const profileUrl = new URL('/player.html', window.location.origin);
+    profileUrl.searchParams.set('id', player.player_id);
+    profileUrl.searchParams.set('season', document.querySelector('#season-select').value);
+    link.href = `${profileUrl.pathname}${profileUrl.search}`;
     link.textContent = `${player.first_name} ${player.last_name}`;
     nameCell.append(link);
     row.append(nameCell);
@@ -55,12 +58,15 @@ function createPlayerRow(player, rank, metric) {
 
 async function loadLeaderboard() {
     const metric = metricSelect.value;
+    const season = document.querySelector('#season-select').value;
     document.querySelector('#value-heading').textContent = metricLabels[metric];
     statusMessage.textContent = 'Loading leaderboard...';
     rows.replaceChildren();
 
     try {
-        const response = await fetch(`/api/leaderboards?metric=${encodeURIComponent(metric)}&limit=10`);
+        const response = await fetch(
+            `/api/leaderboards?metric=${encodeURIComponent(metric)}&limit=10&season=${encodeURIComponent(season)}`
+        );
         const result = await response.json();
         if (!response.ok) {
             throw new Error(result.error || 'Could not load the leaderboard.');
@@ -81,7 +87,12 @@ async function loadLeaderboard() {
 }
 
 metricSelect.addEventListener('change', loadLeaderboard);
+window.addEventListener('footydex:seasonchange', loadLeaderboard);
 window.addEventListener('online', updateNetworkStatus);
 window.addEventListener('offline', updateNetworkStatus);
 updateNetworkStatus();
-loadLeaderboard();
+window.footyDexSeasonReady
+    .then(loadLeaderboard)
+    .catch((error) => {
+        statusMessage.textContent = error.message;
+    });

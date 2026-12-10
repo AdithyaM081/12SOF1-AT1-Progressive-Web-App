@@ -85,6 +85,7 @@ function renderPlayer(player, season) {
 
 async function loadPlayer() {
     const id = new URLSearchParams(window.location.search).get('id');
+    const season = document.querySelector('#season-select').value;
     const status = document.querySelector('#profile-status');
     if (!id || !/^\d+$/.test(id) || Number(id) < 1) {
         status.textContent = 'A valid player ID is required.';
@@ -92,7 +93,9 @@ async function loadPlayer() {
     }
 
     try {
-        const response = await fetch(`/api/players/${encodeURIComponent(id)}`);
+        const response = await fetch(
+            `/api/players/${encodeURIComponent(id)}?season=${encodeURIComponent(season)}`
+        );
         const result = await response.json();
         if (!response.ok) {
             throw new Error(result.error || 'Could not load this player.');
@@ -104,7 +107,12 @@ async function loadPlayer() {
     }
 }
 
+window.addEventListener('footydex:seasonchange', loadPlayer);
 window.addEventListener('online', updateNetworkStatus);
 window.addEventListener('offline', updateNetworkStatus);
 updateNetworkStatus();
-loadPlayer();
+window.footyDexSeasonReady
+    .then(loadPlayer)
+    .catch((error) => {
+        document.querySelector('#profile-status').textContent = error.message;
+    });

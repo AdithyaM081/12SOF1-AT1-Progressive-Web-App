@@ -1,4 +1,4 @@
-const CACHE_NAME = 'footydex-v1';
+const CACHE_NAME = 'footydex-v2';
 const APP_SHELL = [
     '/',
     '/index.html',
@@ -9,6 +9,7 @@ const APP_SHELL = [
     '/js/app.js',
     '/js/player.js',
     '/js/leaderboard.js',
+    '/js/site.js',
     '/js/pwa.js',
     '/manifest.json',
     '/icons/footydex.svg'
