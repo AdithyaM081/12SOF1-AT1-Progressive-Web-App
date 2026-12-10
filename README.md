@@ -18,6 +18,7 @@ Open [http://localhost:3000](http://localhost:3000). Express serves the website 
 - Search players by name, including UTF-8 names with accents.
 - Filter by position, nation, club, and league; sort and paginate results.
 - View player profiles and season statistics.
+- View player photos where available, with initials shown when no photo is supplied.
 - Compare goals, assists, appearances, minutes, and market values on leaderboards.
 - Install the PWA and revisit cached pages and successful API responses offline.
 

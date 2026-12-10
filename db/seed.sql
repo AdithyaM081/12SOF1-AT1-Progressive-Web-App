@@ -183,6 +183,23 @@ INSERT OR IGNORE INTO players (
     (111, 'Maghnes', 'Akliouche', '2002-02-25', 2, 15, 'MID', 11, 'Left', 183, 40000000, ''),
     (112, 'Folarin', 'Balogun', '2001-07-03', 31, 15, 'FWD', 9, 'Left', 178, 30000000, '');
 
+UPDATE players
+SET image_path = CASE player_id
+    WHEN 21 THEN '/icons/images/becker.jpg'
+    WHEN 30 THEN '/icons/images/araujo.jpg'
+    WHEN 39 THEN '/icons/images/julian brandt.jpg'
+    WHEN 54 THEN '/icons/images/balerdi.jpg'
+    WHEN 69 THEN '/icons/images/conor bradley.jpg'
+    WHEN 75 THEN '/icons/images/bellingham.jpg'
+    WHEN 85 THEN '/icons/images/alex baena.jpg'
+    WHEN 93 THEN '/icons/images/karim adeyemi.jpg'
+    WHEN 95 THEN '/icons/images/beier.jpg'
+    WHEN 103 THEN '/icons/images/barcola.jpg'
+    WHEN 111 THEN '/icons/images/maghnes ackilouche.jpg'
+    WHEN 112 THEN '/icons/images/folarin balogun.jpg'
+END
+WHERE player_id IN (21, 30, 39, 54, 69, 75, 85, 93, 95, 103, 111, 112);
+
 INSERT OR IGNORE INTO season_stats (
     stat_id, player_id, season, appearances, minutes, goals, assists, yellow_cards, red_cards
 ) VALUES

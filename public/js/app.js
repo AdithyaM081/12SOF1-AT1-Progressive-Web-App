@@ -72,7 +72,18 @@ function createPlayerCard(player) {
     const avatar = document.createElement('div');
     avatar.className = 'player-avatar';
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.textContent = initials(player);
+    const fallback = document.createElement('span');
+    fallback.textContent = initials(player);
+    avatar.append(fallback);
+    if (player.image_path) {
+        const image = document.createElement('img');
+        image.src = encodeURI(player.image_path);
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('error', () => image.remove(), { once: true });
+        avatar.prepend(image);
+    }
 
     const heading = document.createElement('div');
     heading.className = 'player-heading';

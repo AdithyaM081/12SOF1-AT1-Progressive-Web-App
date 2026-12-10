@@ -32,7 +32,17 @@ function renderPlayer(player, season) {
     const avatar = document.createElement('div');
     avatar.className = 'profile-avatar';
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.textContent = `${player.first_name.charAt(0)}${player.last_name.charAt(0)}`.toUpperCase();
+    const fallback = document.createElement('span');
+    fallback.textContent = `${player.first_name.charAt(0)}${player.last_name.charAt(0)}`.toUpperCase();
+    avatar.append(fallback);
+    if (player.image_path) {
+        const image = document.createElement('img');
+        image.src = encodeURI(player.image_path);
+        image.alt = '';
+        image.decoding = 'async';
+        image.addEventListener('error', () => image.remove(), { once: true });
+        avatar.prepend(image);
+    }
 
     const identity = document.createElement('div');
     const position = document.createElement('p');
